@@ -6,184 +6,219 @@
 @section('content')
 @php $role = session('pengguna.role'); @endphp
 
-<div class="row g-4 mb-4">
+<!-- KPI Stat Cards -->
+<div class="row g-3 mb-4">
     @if(in_array($role, ['kepala_sppg', 'petugas']))
-    <div class="col-md-6 col-lg-3">
-        <div class="card shadow-sm border-0 h-100 border-start border-primary border-4">
-            <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <h6 class="text-muted fw-semibold mb-0">Penerima Manfaat</h6>
-                    <div class="bg-primary bg-opacity-10 text-primary p-2 rounded">
-                        <i class="bi bi-people-fill fs-5"></i>
-                    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="sppg-stat-card">
+            <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                    <div class="sppg-stat-label mb-1">Penerima Manfaat</div>
+                    <div class="sppg-stat-value">{{ $totalPenerima ?? 0 }}</div>
                 </div>
-                <h2 class="fw-bold mb-1">{{ $totalPenerima ?? 0 }}</h2>
-                <a href="{{ route('penerima.index') }}" class="text-decoration-none small">Lihat detail <i class="bi bi-arrow-right"></i></a>
+                <div class="sppg-stat-icon emerald">
+                    <i data-lucide="users" class="icon-md"></i>
+                </div>
             </div>
+            <a href="{{ route('penerima.index') }}" class="sppg-stat-link" style="color:var(--sppg-primary);">
+                Lihat detail <i data-lucide="arrow-right" class="icon-sm"></i>
+            </a>
         </div>
     </div>
     @endif
 
     @if(in_array($role, ['kepala_sppg', 'ahli_gizi']))
-    <div class="col-md-6 col-lg-3">
-        <div class="card shadow-sm border-0 h-100 border-start border-success border-4">
-            <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <h6 class="text-muted fw-semibold mb-0">Menu Disetujui</h6>
-                    <div class="bg-success bg-opacity-10 text-success p-2 rounded">
-                        <i class="bi bi-journal-check fs-5"></i>
-                    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="sppg-stat-card">
+            <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                    <div class="sppg-stat-label mb-1">Menu Disetujui</div>
+                    <div class="sppg-stat-value">{{ $menuDisetujui ?? 0 }}</div>
                 </div>
-                <h2 class="fw-bold mb-1">{{ $menuDisetujui ?? 0 }}</h2>
-                <a href="{{ route('menu.index') }}" class="text-decoration-none small text-success">Kelola menu <i class="bi bi-arrow-right"></i></a>
+                <div class="sppg-stat-icon emerald">
+                    <i data-lucide="check-circle-2" class="icon-md"></i>
+                </div>
             </div>
+            <a href="{{ route('menu.index') }}" class="sppg-stat-link" style="color:var(--sppg-primary);">
+                Kelola menu <i data-lucide="arrow-right" class="icon-sm"></i>
+            </a>
         </div>
     </div>
 
-    <div class="col-md-6 col-lg-3">
-        <div class="card shadow-sm border-0 h-100 border-start border-4" style="border-left-color: #003366 !important;">
-            <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <h6 class="text-muted fw-semibold mb-0">Total Menu Dibuat</h6>
-                    <div class="p-2 rounded" style="background-color: rgba(0, 51, 102, 0.1); color: #003366;">
-                        <i class="bi bi-journal-richtext fs-5"></i>
-                    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="sppg-stat-card">
+            <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                    <div class="sppg-stat-label mb-1">Total Menu Dibuat</div>
+                    <div class="sppg-stat-value">{{ $totalMenu ?? 0 }}</div>
                 </div>
-                <h2 class="fw-bold mb-1">{{ $totalMenu ?? 0 }}</h2>
-                <a href="{{ route('menu.index') }}" class="text-decoration-none small" style="color: #003366;">Lihat semua <i class="bi bi-arrow-right"></i></a>
+                <div class="sppg-stat-icon indigo">
+                    <i data-lucide="utensils-crossed" class="icon-md"></i>
+                </div>
             </div>
+            <a href="{{ route('menu.index') }}" class="sppg-stat-link" style="color:var(--sppg-accent-indigo);">
+                Lihat semua <i data-lucide="arrow-right" class="icon-sm"></i>
+            </a>
         </div>
     </div>
 
-    <div class="col-md-6 col-lg-3">
-        <div class="card shadow-sm border-0 h-100 border-start border-warning border-4">
-            <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <h6 class="text-muted fw-semibold mb-0">Menu Menunggu</h6>
-                    <div class="bg-warning bg-opacity-10 text-warning p-2 rounded">
-                        <i class="bi bi-hourglass-split fs-5"></i>
-                    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="sppg-stat-card">
+            <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                    <div class="sppg-stat-label mb-1">Menu Menunggu</div>
+                    <div class="sppg-stat-value">{{ $menuPending ?? 0 }}</div>
                 </div>
-                <h2 class="fw-bold mb-1">{{ $menuPending ?? 0 }}</h2>
-                <a href="{{ route('menu.index') }}" class="text-decoration-none small text-warning">Tinjau menu <i class="bi bi-arrow-right"></i></a>
+                <div class="sppg-stat-icon amber">
+                    <i data-lucide="clock" class="icon-md"></i>
+                </div>
             </div>
+            <a href="{{ route('menu.index') }}" class="sppg-stat-link" style="color:var(--sppg-accent-amber);">
+                Tinjau menu <i data-lucide="arrow-right" class="icon-sm"></i>
+            </a>
         </div>
     </div>
     @endif
 
     @if($role === 'kepala_sppg' || ($role === 'petugas' && session('pengguna.username') === 'petugasdistribusi'))
-    <div class="col-md-6 col-lg-3">
-        <div class="card shadow-sm border-0 h-100 border-start border-warning border-4">
-            <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <h6 class="text-muted fw-semibold mb-0">Distribusi Hari Ini</h6>
-                    <div class="bg-warning bg-opacity-10 text-warning p-2 rounded">
-                        <i class="bi bi-box-seam fs-5"></i>
-                    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="sppg-stat-card">
+            <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                    <div class="sppg-stat-label mb-1">Distribusi Hari Ini</div>
+                    <div class="sppg-stat-value">{{ $distribusiHariIni ?? 0 }}</div>
                 </div>
-                <h2 class="fw-bold mb-1">{{ $distribusiHariIni ?? 0 }}</h2>
-                <a href="{{ route('distribusi.index') }}" class="text-decoration-none small text-warning">Lihat distribusi <i class="bi bi-arrow-right"></i></a>
+                <div class="sppg-stat-icon sky">
+                    <i data-lucide="truck" class="icon-md"></i>
+                </div>
             </div>
+            <a href="{{ route('distribusi.index') }}" class="sppg-stat-link" style="color:var(--sppg-accent-sky);">
+                Lihat distribusi <i data-lucide="arrow-right" class="icon-sm"></i>
+            </a>
         </div>
     </div>
     @endif
 
     @if($role === 'kepala_sppg' || ($role === 'petugas' && session('pengguna.username') === 'petugasgudang'))
-    <div class="col-md-6 col-lg-3">
-        <div class="card shadow-sm border-0 h-100 border-start border-danger border-4">
-            <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <h6 class="text-muted fw-semibold mb-0">Stok Kritis</h6>
-                    <div class="bg-danger bg-opacity-10 text-danger p-2 rounded">
-                        <i class="bi bi-exclamation-triangle fs-5"></i>
-                    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="sppg-stat-card">
+            <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                    <div class="sppg-stat-label mb-1">Stok Kritis</div>
+                    <div class="sppg-stat-value">{{ $stokKritis ?? 0 }}</div>
                 </div>
-                <h2 class="fw-bold mb-1">{{ $stokKritis ?? 0 }}</h2>
-                <a href="{{ route('logistik.index') }}" class="text-decoration-none small text-danger">Cek gudang <i class="bi bi-arrow-right"></i></a>
+                <div class="sppg-stat-icon rose">
+                    <i data-lucide="alert-triangle" class="icon-md"></i>
+                </div>
             </div>
+            <a href="{{ route('logistik.index') }}" class="sppg-stat-link" style="color:var(--sppg-accent-rose);">
+                Cek gudang <i data-lucide="arrow-right" class="icon-sm"></i>
+            </a>
         </div>
     </div>
     @endif
 </div>
 
+<!-- Distribusi Harian & Alert Stok Kritis -->
 <div class="row g-4 mb-4">
-    {{-- Fitur 1: Rekapitulasi Distribusi Harian (UC-04) --}}
     @if($role === 'kepala_sppg' || ($role === 'petugas' && session('pengguna.username') === 'petugasdistribusi'))
     <div class="col-lg-6">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
-                <h6 class="mb-0 fw-bold"><i class="bi bi-bar-chart-line text-primary me-2"></i>Rekapitulasi Distribusi Harian</h6>
-                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">{{ \Carbon\Carbon::today()->locale('id')->isoFormat('dddd, D MMM Y') }}</span>
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h6 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                    <i data-lucide="bar-chart-3" style="color:var(--sppg-primary);"></i>
+                    <span>Rekapitulasi Distribusi Harian</span>
+                </h6>
+                <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+                    {{ \Carbon\Carbon::today()->locale('id')->isoFormat('dddd, D MMM Y') }}
+                </span>
             </div>
-            <div class="card-body">
+            <div class="card-body d-flex flex-column justify-content-between">
                 @php
                     $porsiTersalurkan = $totalPorsiHariIni ?? 0;
                     $totalAktif = ($totalPenerima ?? 0);
                     $belumMenerima = $totalPenerimaBelum ?? 0;
-                    $persentase = $totalAktif > 0 ? round(($porsiTersalurkan / $totalAktif) * 100) : 0;
+                    $persentase = $totalAktif > 0 ? min(100, round(($porsiTersalurkan / $totalAktif) * 100)) : 0;
                 @endphp
-                <div class="row text-center mb-0">
+
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small fw-semibold text-muted">Progres Penyaluran</span>
+                        <span class="small fw-bold font-mono" style="color:var(--sppg-primary);">{{ $persentase }}%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: {{ $persentase }}%" aria-valuenow="{{ $persentase }}" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+
+                <div class="row g-3 text-center">
                     <div class="col-4">
-                        <div class="bg-success bg-opacity-10 rounded-3 p-3">
-                            <h3 class="fw-bold text-success mb-0">{{ $porsiTersalurkan }}</h3>
+                        <div class="rounded-3 p-3" style="background:var(--sppg-primary-soft);border:1px solid var(--sppg-primary-border);">
+                            <div class="fw-bold font-mono fs-3" style="color:var(--sppg-primary-dark);">{{ $porsiTersalurkan }}</div>
                             <small class="text-muted fw-semibold">Tersalurkan</small>
                         </div>
                     </div>
                     <div class="col-4">
-                        <div class="bg-warning bg-opacity-10 rounded-3 p-3">
-                            <h3 class="fw-bold text-warning mb-0">{{ $belumMenerima }}</h3>
+                        <div class="rounded-3 p-3" style="background:var(--sppg-accent-amber-soft);border:1px solid #fde68a;">
+                            <div class="fw-bold font-mono fs-3" style="color:var(--sppg-accent-amber);">{{ $belumMenerima }}</div>
                             <small class="text-muted fw-semibold">Belum Terima</small>
                         </div>
                     </div>
                     <div class="col-4">
-                        <div class="bg-primary bg-opacity-10 rounded-3 p-3">
-                            <h3 class="fw-bold text-primary mb-0">{{ $totalAktif }}</h3>
+                        <div class="rounded-3 p-3" style="background:var(--sppg-accent-sky-soft);border:1px solid #bae6fd;">
+                            <div class="fw-bold font-mono fs-3" style="color:var(--sppg-accent-sky);">{{ $totalAktif }}</div>
                             <small class="text-muted fw-semibold">Total Penerima</small>
                         </div>
                     </div>
                 </div>
-                <p class="small text-muted mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Data diperbarui secara real-time dari transaksi distribusi hari ini.</p>
+
+                <p class="small text-muted mt-3 mb-0 d-flex align-items-center gap-1">
+                    <i data-lucide="info" class="icon-sm"></i>
+                    Data diperbarui secara real-time dari transaksi distribusi hari ini.
+                </p>
             </div>
         </div>
     </div>
     @endif
 
-    {{-- Fitur 2: Alert Stok Bahan Kritis (UC-05) --}}
     @if($role === 'kepala_sppg' || ($role === 'petugas' && session('pengguna.username') === 'petugasgudang'))
     <div class="col-lg-6">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
-                <h6 class="mb-0 fw-bold"><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Alert Stok Bahan Kritis</h6>
-                <a href="{{ route('logistik.index') }}" class="btn btn-sm btn-outline-danger">Kelola Gudang</a>
+        <div class="card h-100 overflow-hidden">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h6 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                    <i data-lucide="alert-triangle" style="color:var(--sppg-accent-rose);"></i>
+                    <span>Alert Stok Bahan Kritis</span>
+                </h6>
+                <a href="{{ route('logistik.index') }}" class="btn btn-sm btn-light border text-danger">Kelola Gudang</a>
             </div>
             <div class="card-body p-0">
                 @if(isset($stokKritisList) && $stokKritisList->count() > 0)
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0" id="tabel-stok-kritis">
-                        <thead class="table-light">
+                        <thead>
                             <tr>
-                                <th class="ps-3">Bahan Makanan</th>
+                                <th class="ps-4">Bahan Makanan</th>
                                 <th class="text-center">Stok Aktual</th>
-                                <th class="text-center">Batas Minimum</th>
-                                <th class="text-center">Status</th>
+                                <th class="text-center">Minimum</th>
+                                <th class="text-center pe-4">Status</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($stokKritisList as $stok)
                             <tr>
-                                <td class="ps-3">
-                                    <div class="fw-semibold">{{ $stok->bahanMakanan->nama_bahan ?? '-' }}</div>
+                                <td class="ps-4">
+                                    <div class="fw-semibold text-dark">{{ $stok->bahanMakanan->nama_bahan ?? '-' }}</div>
                                     <small class="text-muted">{{ $stok->bahanMakanan->satuan ?? '' }}</small>
                                 </td>
                                 <td class="text-center">
-                                    <span class="fw-bold text-danger">{{ number_format($stok->stok_aktual, 1) }}</span>
+                                    <span class="fw-bold font-mono text-danger">{{ number_format($stok->stok_aktual, 1) }}</span>
                                 </td>
-                                <td class="text-center text-muted">{{ number_format($stok->bahanMakanan->stok_minimum, 1) }}</td>
-                                <td class="text-center">
+                                <td class="text-center font-mono text-muted">{{ number_format($stok->bahanMakanan->stok_minimum, 1) }}</td>
+                                <td class="text-center pe-4">
                                     @if($stok->stok_aktual <= 0)
-                                        <span class="badge bg-danger px-3 py-2">HABIS</span>
+                                        <span class="badge bg-danger bg-opacity-10 text-danger">HABIS</span>
                                     @else
-                                        <span class="badge bg-warning text-dark px-3 py-2">KRITIS</span>
+                                        <span class="badge bg-warning bg-opacity-10 text-warning">KRITIS</span>
                                     @endif
                                 </td>
                             </tr>
@@ -193,9 +228,11 @@
                 </div>
                 @else
                 <div class="text-center py-5 text-muted">
-                    <i class="bi bi-check-circle fs-1 d-block mb-3 text-success"></i>
-                    <p class="mb-1 fw-semibold text-success">Semua Stok Aman</p>
-                    <p class="mb-0 small">Tidak ada bahan makanan yang berada di bawah ambang batas minimum.</p>
+                    <div class="sppg-stat-icon emerald mx-auto mb-3" style="width:52px;height:52px;">
+                        <i data-lucide="check-circle-2" class="icon-lg"></i>
+                    </div>
+                    <p class="mb-1 fw-bold" style="color:var(--sppg-primary-dark);">Semua Stok Aman</p>
+                    <p class="mb-0 small">Tidak ada bahan makanan di bawah ambang batas minimum.</p>
                 </div>
                 @endif
             </div>
@@ -204,82 +241,89 @@
     @endif
 </div>
 
+<!-- Statistik Gizi & Menu Terbaru -->
 @if(in_array($role, ['kepala_sppg', 'ahli_gizi']))
 <div class="row g-4 mb-4">
-    {{-- Fitur 3: Statistik Status Gizi — Chart komposisi (UC-03) --}}
     <div class="col-lg-5">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-header bg-white py-3">
-                <h6 class="mb-0 fw-bold"><i class="bi bi-pie-chart-fill text-success me-2"></i>Statistik Komposisi Gizi</h6>
+        <div class="card h-100">
+            <div class="card-header">
+                <h6 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                    <i data-lucide="pie-chart" style="color:var(--sppg-primary);"></i>
+                    <span>Statistik Komposisi Gizi</span>
+                </h6>
             </div>
             <div class="card-body d-flex flex-column align-items-center justify-content-center">
                 @if(isset($statistikGizi) && ($statistikGizi['protein'] + $statistikGizi['karbohidrat'] + $statistikGizi['lemak']) > 0)
-                <div style="position: relative; width: 100%; max-width: 280px;">
+                <div style="position: relative; width: 100%; max-width: 260px;">
                     <canvas id="chartGizi"></canvas>
                 </div>
                 <div class="row w-100 mt-4 text-center g-2">
                     <div class="col-4">
-                        <div class="bg-light rounded-3 p-2">
-                            <div class="fw-bold text-primary">{{ $statistikGizi['protein'] }}g</div>
+                        <div class="rounded-3 p-2" style="background:var(--sppg-primary-soft);">
+                            <div class="fw-bold font-mono" style="color:var(--sppg-primary-dark);">{{ $statistikGizi['protein'] }}g</div>
                             <small class="text-muted">Protein</small>
                         </div>
                     </div>
                     <div class="col-4">
-                        <div class="bg-light rounded-3 p-2">
-                            <div class="fw-bold text-warning">{{ $statistikGizi['karbohidrat'] }}g</div>
+                        <div class="rounded-3 p-2" style="background:var(--sppg-accent-amber-soft);">
+                            <div class="fw-bold font-mono" style="color:var(--sppg-accent-amber);">{{ $statistikGizi['karbohidrat'] }}g</div>
                             <small class="text-muted">Karbo</small>
                         </div>
                     </div>
                     <div class="col-4">
-                        <div class="bg-light rounded-3 p-2">
-                            <div class="fw-bold text-danger">{{ $statistikGizi['lemak'] }}g</div>
+                        <div class="rounded-3 p-2" style="background:var(--sppg-accent-rose-soft);">
+                            <div class="fw-bold font-mono" style="color:var(--sppg-accent-rose);">{{ $statistikGizi['lemak'] }}g</div>
                             <small class="text-muted">Lemak</small>
                         </div>
                     </div>
                 </div>
-                <p class="text-muted small mt-3 mb-0 text-center"><i class="bi bi-info-circle me-1"></i>Rata-rata komposisi dari <strong>{{ $menuDisetujui ?? 0 }}</strong> menu yang disetujui. Kalori rata-rata: <strong>{{ $statistikGizi['kalori'] }} kCal</strong></p>
+                <p class="text-muted small mt-3 mb-0 text-center">
+                    Rata-rata dari <strong>{{ $menuDisetujui ?? 0 }}</strong> menu disetujui • <strong class="font-mono">{{ $statistikGizi['kalori'] }} kCal</strong>
+                </p>
                 @else
                 <div class="text-center py-4 text-muted">
-                    <i class="bi bi-bar-chart fs-1 d-block mb-3"></i>
-                    <p class="mb-0">Belum ada data gizi dari menu yang disetujui.</p>
+                    <i data-lucide="bar-chart-2" class="icon-xl mb-2 opacity-50"></i>
+                    <p class="mb-0 small">Belum ada data gizi dari menu yang disetujui.</p>
                 </div>
                 @endif
             </div>
         </div>
     </div>
 
-    {{-- Menu Gizi Terbaru (sudah ada sebelumnya) --}}
     <div class="col-lg-7">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-header bg-white d-flex align-items-center justify-content-between py-3">
-                <h6 class="mb-0 fw-bold"><i class="bi bi-journal-text text-success me-2"></i>Menu Gizi Terbaru</h6>
-                <a href="{{ route('menu.index') }}" class="btn btn-sm btn-outline-success">Lihat Semua</a>
+        <div class="card h-100 overflow-hidden">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h6 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                    <i data-lucide="utensils" style="color:var(--sppg-primary);"></i>
+                    <span>Menu Gizi Terbaru</span>
+                </h6>
+                <a href="{{ route('menu.index') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
             </div>
             <div class="card-body p-0">
                 @if(isset($menuTerbaru) && $menuTerbaru->count() > 0)
                 <div class="table-responsive">
                     <table class="table table-hover mb-0 align-middle" id="tabel-menu-terbaru">
-                        <thead class="table-light">
+                        <thead>
                             <tr>
-                                <th class="ps-3">Nama Menu</th>
+                                <th class="ps-4">Nama Menu</th>
                                 <th>Kalori</th>
                                 <th>Tanggal</th>
-                                <th>Status</th>
+                                <th class="pe-4">Status</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($menuTerbaru as $m)
                             <tr>
-                                <td class="ps-3 fw-semibold">{{ $m->nama_menu }}</td>
-                                <td><span class="badge bg-light text-dark border">{{ $m->total_kalori }} kCal</span></td>
+                                <td class="ps-4 fw-semibold text-dark">{{ $m->nama_menu }}</td>
+                                <td><span class="badge bg-light text-dark border font-mono">{{ $m->total_kalori }} kCal</span></td>
                                 <td class="text-muted small">{{ \Carbon\Carbon::parse($m->tanggal_berlaku)->format('d M Y') }}</td>
-                                <td>
+                                <td class="pe-4">
                                     @if($m->status === 'disetujui')
-                                        <span class="badge bg-success">Disetujui</span>
+                                        <span class="badge bg-success bg-opacity-10 text-success">Disetujui</span>
                                     @elseif($m->status === 'ditolak')
-                                        <span class="badge bg-danger">Ditolak</span>
+                                        <span class="badge bg-danger bg-opacity-10 text-danger">Ditolak</span>
                                     @else
-                                        <span class="badge bg-warning text-dark">Menunggu</span>
+                                        <span class="badge bg-warning bg-opacity-10 text-warning">Menunggu</span>
                                     @endif
                                 </td>
                             </tr>
@@ -289,8 +333,8 @@
                 </div>
                 @else
                 <div class="text-center py-5 text-muted">
-                    <i class="bi bi-journal-x fs-1 d-block mb-3"></i>
-                    <p class="mb-0">Belum ada menu gizi yang dibuat.</p>
+                    <i data-lucide="clipboard-x" class="icon-xl mb-2 opacity-50"></i>
+                    <p class="mb-0 small">Belum ada menu gizi yang dibuat.</p>
                 </div>
                 @endif
             </div>
@@ -299,77 +343,72 @@
 </div>
 @endif
 
-<div class="row g-4">
-    @if($role === 'kepala_sppg' || ($role === 'petugas' && session('pengguna.username') !== 'petugasgudang'))
-    {{-- Fitur 4: Log Aktivitas Terbaru — 5 transaksi terakhir --}}
-    <div class="col-lg-12">
-        <div class="card shadow-sm border-0 h-100">
-            <div class="card-header bg-white d-flex align-items-center justify-content-between py-3">
-                <h6 class="mb-0 fw-bold"><i class="bi bi-clock-history text-primary me-2"></i>Log Aktivitas Terbaru</h6>
-                <a href="{{ route('distribusi.riwayat') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
-            </div>
-            <div class="card-body p-0">
-                @if(isset($logAktivitas) && $logAktivitas->count() > 0)
-                <div class="table-responsive">
-                    <table class="table table-hover mb-0 align-middle" id="tabel-log-aktivitas">
-                        <thead class="table-light">
-                            <tr>
-                                <th class="ps-3">Penerima</th>
-                                <th>Menu / Paket</th>
-                                <th>Petugas</th>
-                                <th>Waktu</th>
-                                <th class="text-center">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($logAktivitas as $log)
-                            <tr>
-                                <td class="ps-3">
-                                    <div class="fw-semibold">{{ $log->penerima->nama ?? '-' }}</div>
-                                    <small class="text-muted font-monospace">{{ $log->penerima->kode_penerima ?? '' }}</small>
-                                </td>
-                                <td>{{ $log->jadwal->menuGizi->nama_menu ?? '-' }}</td>
-                                <td>
-                                    <span class="badge bg-light text-dark border"><i class="bi bi-person me-1"></i>{{ $log->petugas->nama ?? '-' }}</span>
-                                </td>
-                                <td class="text-muted small">
-                                    <i class="bi bi-calendar3 me-1"></i>{{ $log->waktu_distribusi->locale('id')->isoFormat('D MMM Y, HH:mm') }}
-                                </td>
-                                <td class="text-center">
-                                    @if($log->status === 'terdistribusi')
-                                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2">
-                                            <i class="bi bi-check-circle-fill me-1"></i>Tersalurkan
-                                        </span>
-                                    @else
-                                        <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 px-3 py-2">
-                                            <i class="bi bi-x-circle-fill me-1"></i>Dibatalkan
-                                        </span>
-                                    @endif
-                                </td>
-                            </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-                @else
-                <div class="text-center py-5 text-muted">
-                    <i class="bi bi-inbox fs-1 d-block mb-3"></i>
-                    <p class="mb-0">Belum ada data aktivitas distribusi.</p>
-                </div>
-                @endif
-            </div>
-        </div>
+<!-- Log Aktivitas Terbaru -->
+@if($role === 'kepala_sppg' || ($role === 'petugas' && session('pengguna.username') !== 'petugasgudang'))
+<div class="card overflow-hidden">
+    <div class="card-header d-flex align-items-center justify-content-between">
+        <h6 class="mb-0 fw-bold d-flex align-items-center gap-2">
+            <i data-lucide="activity" style="color:var(--sppg-primary);"></i>
+            <span>Log Aktivitas Terbaru</span>
+        </h6>
+        <a href="{{ route('distribusi.riwayat') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
     </div>
-    @endif
-
+    <div class="card-body p-0">
+        @if(isset($logAktivitas) && $logAktivitas->count() > 0)
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle" id="tabel-log-aktivitas">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Penerima</th>
+                        <th>Menu / Paket</th>
+                        <th>Petugas</th>
+                        <th>Waktu</th>
+                        <th class="text-center pe-4">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($logAktivitas as $log)
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-semibold text-dark">{{ $log->penerima->nama ?? '-' }}</div>
+                            <small class="text-muted font-mono">{{ $log->penerima->kode_penerima ?? '' }}</small>
+                        </td>
+                        <td>{{ $log->jadwal->menuGizi->nama_menu ?? '-' }}</td>
+                        <td>
+                            <span class="badge bg-light text-dark border d-inline-flex align-items-center gap-1">
+                                <i data-lucide="user" class="icon-sm"></i> {{ $log->petugas->nama ?? '-' }}
+                            </span>
+                        </td>
+                        <td class="text-muted small">
+                            {{ $log->waktu_distribusi->locale('id')->isoFormat('D MMM Y, HH:mm') }}
+                        </td>
+                        <td class="text-center pe-4">
+                            @if($log->status === 'terdistribusi')
+                                <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">Tersalurkan</span>
+                            @else
+                                <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2">Dibatalkan</span>
+                            @endif
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+        @else
+        <div class="text-center py-5 text-muted">
+            <i data-lucide="inbox" class="icon-xl mb-2 opacity-50"></i>
+            <p class="mb-0 small">Belum ada data aktivitas distribusi.</p>
+        </div>
+        @endif
+    </div>
 </div>
+@endif
 @endsection
 
 @section('scripts')
 @if(in_array($role, ['kepala_sppg', 'ahli_gizi']) && isset($statistikGizi))
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
-    
     document.addEventListener('DOMContentLoaded', function() {
         const ctx = document.getElementById('chartGizi');
         if (!ctx) return;
@@ -380,7 +419,6 @@
             lemak: {{ $statistikGizi['lemak'] ?? 0 }}
         };
 
-    
         if (dataGizi.protein + dataGizi.karbohidrat + dataGizi.lemak <= 0) return;
 
         new Chart(ctx, {
@@ -389,7 +427,7 @@
                 labels: ['Protein (g)', 'Karbohidrat (g)', 'Lemak (g)'],
                 datasets: [{
                     data: [dataGizi.protein, dataGizi.karbohidrat, dataGizi.lemak],
-                    backgroundColor: ['#0d6efd', '#ffc107', '#dc3545'],
+                    backgroundColor: ['#059669', '#d97706', '#e11d48'],
                     borderColor: '#ffffff',
                     borderWidth: 3,
                     hoverOffset: 8
@@ -398,15 +436,15 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: true,
-                cutout: '60%',
+                cutout: '64%',
                 plugins: {
                     legend: {
                         position: 'bottom',
                         labels: {
                             padding: 16,
                             usePointStyle: true,
-                            pointStyleWidth: 12,
-                            font: { size: 12, weight: '500' }
+                            pointStyleWidth: 10,
+                            font: { family: "'Plus Jakarta Sans', sans-serif", size: 12, weight: '600' }
                         }
                     },
                     tooltip: {
